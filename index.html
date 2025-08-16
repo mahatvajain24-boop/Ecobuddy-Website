@@ -1,0 +1,113 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { motion } from "framer-motion";
+import {
+  Leaf,
+  Smartphone,
+  Award,
+  Newspaper,
+  Download,
+} from "lucide-react";
+
+export default function EcoBuddyWebsite() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <div className="font-sans bg-gradient-to-b from-green-50 to-white text-gray-800">
+      {/* Navbar */}
+      <header className="flex items-center justify-between px-6 py-4 shadow-md bg-white sticky top-0 z-50">
+        <div className="flex items-center space-x-2">
+          <img src="/ecobuddy-logo.png" alt="EcoBuddy Logo" className="h-10" />
+          <span className="text-2xl font-bold text-green-700">EcoBuddy</span>
+        </div>
+        <nav className="hidden md:flex space-x-6 font-medium">
+          <a href="#about" className="hover:text-green-600">About</a>
+          <a href="#features" className="hover:text-green-600">Features</a>
+          <a href="#achievements" className="hover:text-green-600">Achievements</a>
+          <a href="#download" className="hover:text-green-600">Download</a>
+          <a href="#contact" className="hover:text-green-600">Contact</a>
+        </nav>
+        <button
+          className="md:hidden p-2 text-green-700"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          ☰
+        </button>
+      </header>
+
+      {menuOpen && (
+        <div className="flex flex-col items-center space-y-4 py-4 bg-white shadow-md md:hidden">
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="#features" onClick={() => setMenuOpen(false)}>Features</a>
+          <a href="#achievements" onClick={() => setMenuOpen(false)}>Achievements</a>
+          <a href="#download" onClick={() => setMenuOpen(false)}>Download</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+        </div>
+      )}
+
+      {/* Hero Section */}
+      <section className="text-center py-20 bg-gradient-to-r from-green-600 to-lime-500 text-white">
+        <motion.h1
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-5xl font-bold mb-4"
+        >
+          A Smaller Footprint for a Greener Planet 🌍
+        </motion.h1>
+        <p className="text-lg mb-6">
+          EcoBuddy helps you track your carbon footprint and make eco-friendly choices every day.
+        </p>
+        <Button size="lg" className="bg-white text-green-700 hover:bg-green-100" asChild>
+          <a href="https://play.google.com/store/apps/details?id=com.gmail.bhumikavagrecha85.carbonfootprinttrackerapp" target="_blank">
+            <Download className="mr-2 h-5 w-5" /> Download on Google Play
+          </a>
+        </Button>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="px-6 py-16 max-w-5xl mx-auto text-center">
+        <h2 className="text-3xl font-bold text-green-700 mb-6">About EcoBuddy</h2>
+        <p className="text-lg leading-relaxed text-gray-700">
+          EcoBuddy is a mobile app created by <strong>12-year-old Mahatva Jain</strong>, a Year 7 student at St. Christopher’s School, Bahrain. 
+          Inspired after winning <strong>First Prize and the Special Jury Award</strong> at the STEMX Bahrain Competition, Mahatva designed EcoBuddy to make sustainability simple for everyone. 
+          The app helps users track carbon emissions from <strong>travel, food, and gadget usage</strong>, and provides actionable tips along with tree-planting equivalents.
+        </p>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="px-6 py-16 bg-green-50">
+        <h2 className="text-3xl font-bold text-green-700 text-center mb-10">Features</h2>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <Card className="shadow-lg border-green-200">
+            <CardContent className="p-6 text-center">
+              <Smartphone className="mx-auto text-green-600 h-12 w-12 mb-4" />
+              <h3 className="text-xl font-semibold mb-2">Track Travel Emissions</h3>
+              <p>Calculate CO₂ impact of cars, buses, trains, flights, cycling, or walking.</p>
+            </CardContent>
+          </Card>
+          <Card className="shadow-lg border-green-200">
+            <CardContent className="p-6 text-center">
+              <Leaf className="mx-auto text-lime-600 h-12 w-12 mb-4" />
+              <h3 className="text-xl font-semibold mb-2">Diet & Lifestyle</h3>
+              <p>Track emissions from your food choices: vegan, vegetarian, or non-vegetarian.</p>
+            </CardContent>
+          </Card>
+          <Card className="shadow-lg border-green-200">
+            <CardContent className="p-6 text-center">
+              <Smartphone className="mx-auto text-green-700 h-12 w-12 mb-4" />
+              <h3 className="text-xl font-semibold mb-2">Gadget Usage</h3>
+              <p>See how screen time impacts your carbon footprint and get eco-friendly tips.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Achievements Section */}
+      <section id="achievements" className="px-6 py-16 max-w-6xl mx-auto text-center">
+        <h2 className="text-3xl font-bold text-green-700 mb-10">Achievements</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          <Card className="shadow-md">
+            <CardContent className="p-6">
+              <Award className="h-10 w-10 text-green-600 mb-3" />
+              <h3 className="font-semibold text-lg">STEMX Bahrain</h3>
